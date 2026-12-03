@@ -90,6 +90,23 @@ First get `best_model.pt` into the `checkpoints/` folder (see **Model Checkpoint
 docker build -t fastapi-translator .
 docker run -p 8000:8000 fastapi-translator
 ```
+## Run with GPU (Optional)
+
+If you have an NVIDIA GPU (and Docker Desktop with GPU support or the NVIDIA Container Toolkit), run:
+
+```bash
+docker run --gpus all -p 8000:8000 aalokyadav/fastapi-translator:latest
+```
+
+Without `--gpus all`, the API still works, just on CPU.
+
+To check that the container sees the GPU:
+
+```bash
+docker exec translator python -c "import torch; print(torch.cuda.is_available())"
+```
+
+It should print `True`.
 
 ## Run Without Docker
 
