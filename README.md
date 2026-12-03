@@ -43,6 +43,23 @@ FastApi/
 └── README.md
 ```
 
+## Model Checkpoint
+
+The trained checkpoint (`best_model.pt`) is **not stored in this GitHub repository** because of its size.
+
+You can get it in either of these ways:
+
+- **Use the Docker image (easiest):** the checkpoint is already included inside `aalokyadav/fastapi-translator` on Docker Hub, so no extra download is needed.
+- **Extract it from the Docker image:** if you want the file for running without Docker:
+
+  ```bash
+  docker create --name tmp aalokyadav/fastapi-translator:latest
+  docker cp tmp:/app/checkpoints/best_model.pt ./checkpoints/best_model.pt
+  docker rm tmp
+  ```
+
+Without Docker, the file must be at `checkpoints/best_model.pt`.
+
 ## Quick Start with Docker (Recommended)
 
 The Docker image already includes the trained model, so nothing else is needed.
@@ -63,16 +80,16 @@ To use the web page, open `index.html` in your browser. It sends requests to `ht
 
 If port 8000 is already in use on your machine, change the left number, for example `-p 8001:8000`, and update the URL in `index.html`.
 
+Note: the image is large (several GB) because it includes PyTorch with CUDA support.
+
 ## Build the Docker Image Yourself
 
-The checkpoint is not included in this Git repository, so first place the trained `best_model.pt` inside the `checkpoints/` directory. Then:
+First get `best_model.pt` into the `checkpoints/` folder (see **Model Checkpoint** above), then:
 
 ```bash
 docker build -t fastapi-translator .
 docker run -p 8000:8000 fastapi-translator
 ```
-
-Note: the image is large (several GB) because it includes PyTorch with CUDA support.
 
 ## Run Without Docker
 
@@ -101,13 +118,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-### Model Checkpoint
-
-Place the trained `best_model.pt` checkpoint inside the `checkpoints/` directory.
-
-The checkpoint is not included in this Git repository.
-
-### Run the API
+Make sure `checkpoints/best_model.pt` is in place (see **Model Checkpoint** above), then run the API:
 
 ```bash
 uvicorn main:app --reload
