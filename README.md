@@ -12,6 +12,7 @@ An English-to-Nepali translation API built using a custom Transformer architectu
 - Pydantic request validation
 - CORS middleware
 - Application lifespan management
+- Docker support (ready-to-run image on Docker Hub)
 
 ## Tech Stack
 
@@ -20,6 +21,7 @@ An English-to-Nepali translation API built using a custom Transformer architectu
 - FastAPI
 - Pydantic
 - SentencePiece
+- Docker
 
 ## Project Structure
 
@@ -34,16 +36,50 @@ FastApi/
 ├── transformer.py
 ├── translate.py
 ├── tokenizer.model
+├── index.html
 ├── requirements.txt
+├── Dockerfile
+├── .dockerignore
 └── README.md
 ```
 
-## Installation
+## Quick Start with Docker (Recommended)
+
+The Docker image already includes the trained model, so nothing else is needed.
+
+Docker Hub: https://hub.docker.com/r/aalokyadav/fastapi-translator
+
+```bash
+docker run -p 8000:8000 aalokyadav/fastapi-translator:latest
+```
+
+API documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+To use the web page, open `index.html` in your browser. It sends requests to `http://localhost:8000/translate`.
+
+If port 8000 is already in use on your machine, change the left number, for example `-p 8001:8000`, and update the URL in `index.html`.
+
+## Build the Docker Image Yourself
+
+The checkpoint is not included in this Git repository, so first place the trained `best_model.pt` inside the `checkpoints/` directory. Then:
+
+```bash
+docker build -t fastapi-translator .
+docker run -p 8000:8000 fastapi-translator
+```
+
+Note: the image is large (several GB) because it includes PyTorch with CUDA support.
+
+## Run Without Docker
 
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Aalok376/English-to-Nepali-Translator-API.git
 cd FastApi
 ```
 
@@ -65,13 +101,13 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-## Model Checkpoint
+### Model Checkpoint
 
 Place the trained `best_model.pt` checkpoint inside the `checkpoints/` directory.
 
 The checkpoint is not included in this Git repository.
 
-## Run the API
+### Run the API
 
 ```bash
 uvicorn main:app --reload
